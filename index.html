@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLOSARIUM GAK JELAS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Arial&family=Georgia&family=Verdana&family=Tahoma&family=Comic+Sans+MS&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f5f5f5;--card:#fff;--text:#222;--accent:#2c3e50;--font:'Arial', sans-serif;
+}
+body.dark{
+  --bg:#1a1a1a;--card:#2a2a2a;--text:#eee;--accent:#66b2ff;
+}
+body{margin:0;padding:20px;background:var(--bg);color:var(--text);font-family:var(--font)!important;transition:.3s}
+h1,p,div,select,input,button{font-family:var(--font)!important}
+h1{text-transform:uppercase;text-align:center;margin-bottom:10px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:20px;align-items:center}
+select,input[type="text"]{padding:8px;border:1px solid #ccc;border-radius:6px;background:var(--card);color:var(--text)}
+#search{width:100%;max-width:500px}
+.clock{font-size:14px;text-align:center;margin-bottom:15px}
+.toggle{display:flex;align-items:center;gap:5px}
+.switch{position:relative;width:50px;height:24px;background:#ccc;border-radius:24px;cursor:pointer}
+.switch input{display:none}
+.slider{position:absolute;top:2px;left:2px;width:20px;height:20px;background:white;border-radius:50%;transition:.3s}
+.switch input:checked +.slider{left:28px;background:var(--accent)}
+.item{background:var(--card);padding:15px;margin-bottom:10px;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.item h3{margin:0 0 8px 0;color:var(--accent)}
+.item p{margin:5px 0}
+.label{font-weight:bold}
+.share{margin:30px 0 20px 0;display:flex;justify-content:center}
+footer{text-align:center;margin-top:20px;font-size:14px}
+.size-btn{padding:4px 8px;border:1px solid #ccc;border-radius:4px;background:var(--card);color:var(--text);cursor:pointer}
+body.small{font-size:14px}
+body.medium{font-size:16px}
+body.large{font-size:18px}
+
+/* GTranslate fix */
+.goog-te-banner-frame.skiptranslate{display:none!important}
+.goog-te-gadget{color:transparent!important;font-size:0!important}
+.goog-te-gadget .goog-te-combo{margin:4px 0;color:#000;background:var(--card);padding:6px 8px;border-radius:6px;border:1px solid #ccc;font-size:14px;min-width:150px}
+body{top:0px!important}
+</style>
+</head>
+<body class="medium">
+<h1>GLOSARIUM GAK JELAS</h1>
+
+<div class="clock" id="clock"></div>
+
+<div class="topbar">
+  <input type="text" id="search" placeholder="Cari kata...">
+  <select id="fontSelect">
+    <option value="'Arial', sans-serif">Arial</option>
+    <option value="'Georgia', serif">Georgia</option>
+    <option value="'Verdana', sans-serif">Verdana</option>
+    <option value="'Tahoma', sans-serif">Tahoma</option>
+    <option value="'Comic Sans MS', cursive">Comic Sans</option>
+  </select>
+  <div>
+    <button class="size-btn" onclick="setSize('small')">Kecil</button>
+    <button class="size-btn" onclick="setSize('medium')">Sedang</button>
+    <button class="size-btn" onclick="setSize('large')">Besar</button>
+  </div>
+  <div class="toggle">
+    <span>Dark</span>
+    <label class="switch">
+      <input type="checkbox" id="darkToggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="gtranslate_wrapper" style="display:inline-block;min-width:160px"></div>
+</div>
+
+<div id="list"></div>
+
+<div class="share">
+  <div class="sharethis-inline-share-buttons"></div>
+</div>
+
+<footer>Glosarium Gak Jelas</footer>
+
+<script>
+const data = [
+{kata:"Glosarium",definisi:"Daftar kata penting beserta arti dan penjelasannya.",contoh:"Guru meminta siswa membuat glosarium istilah sastra."},
+{kata:"Diksi",definisi:"Pilihan kata yang tepat dan sesuai konteks.",contoh:"Penulis itu punya diksi puitis."},
+{kata:"Lumbung Pikir",definisi:"Istilah kiasan untuk memori atau ingatan jangka panjang.",contoh:"Membaca tiap hari bikin lumbung pikir makin penuh."},
+{kata:"Ringkas",definisi:"Singkat, padat, tidak bertele-tele.",contoh:"Laporan harus dibuat ringkas."},
+{kata:"Ruang Lingkup",definisi:"Batasan atau cakupan topik yang dibahas.",contoh:"Ruang lingkup skripsi hanya membahas dampak media sosial."},
+{kata:"Bahan Baku",definisi:"Material dasar untuk membuat suatu produk.",contoh:"Bahan baku roti adalah tepung, ragi, gula, dan air."},
+{kata:"Fungsi",definisi:"Kegunaan atau tujuan dari suatu benda atau sistem.",contoh:"Fungsi ginjal adalah menyaring darah."},
+{kata:"Kendi",definisi:"Bejana tradisional dari tanah liat untuk menyimpan air.",contoh:"Di desa wisata masih bisa lihat kendi Majapahit."},
+{kata:"Tembikar",definisi:"Kerajinan dari tanah liat yang dibakar sampai keras.",contoh:"Kasongan terkenal sebagai pusat kerajinan tembikar."},
+{kata:"Teko",definisi:"Wadah berpegangan dan bermuncung untuk menyajikan teh.",contoh:"Pelayan menuang teh dari teko kaca."},
+{kata:"Kontradiktif",definisi:"Saling bertentangan atau tidak sesuai.",contoh:"Pernyataannya kontradiktif: awalnya setuju, akhirnya menolak."},
+{kata:"TIK – Teknologi Informasi dan Komunikasi",definisi:"Pelajaran tentang komputer, internet, dan alat digital.",contoh:"Siswa belajar TIK dasar membuat dokumen."},
+{kata:"Informatika Kelas X",definisi:"Mata pelajaran SMA kelas 10 tentang logika dan komputer.",contoh:"Siswa belajar berpikir komputasional."},
+{kata:"+62",definisi:"Kode telepon Indonesia, dipakai buat nyebut warga Indonesia.",contoh:"Produk itu laris di pasar +62."},
+{kata:"3M – Mekah Madinah Manchester",definisi:"Tiga kota dalam 1 singkatan: Mekah dan Madinah Kota Ibadah, Manchester tempat liburan.",contoh:"Keluarga itu umroh ke Mekah Madinah, lalu liburan ke Manchester."},
+{kata:"MBG – Makan Bergizi Gratis",definisi:"Program pemerintah 2024-2025 menyediakan makanan bergizi gratis bagi siswa, balita, ibu hamil.",contoh:"MBG diuji coba di sekolah dasar Jawa Barat."},
+{kata:"Cutter / Kater",definisi:"Pisau lipat kecil bermata tajam untuk motong kertas, kardus, plastik.",contoh:"Pakai cutter buat buka lakban paket."},
+{kata:"Cajuput Oil / Minyak Kayu Putih",definisi:"Minyak esensial untuk obat gosok dan pembersih.",contoh:"Cajuput Oil bersihkan sisa lem di kaca."},
+{kata:"Chiki Jaguar",definisi:"Merek snack jagung dengan hadiah di dalam.",contoh:"Beli Chiki Jaguar buat ngumpulin kartu hadiah."},
+{kata:"Stepler",definisi:"Alat kantor untuk menyatukan kertas dengan kawat.",contoh:"Dokumen lamaran dijepit pakai stepler."},
+{kata:"Krisis Moral",definisi:"Keadaan banyak orang melanggar nilai etika masyarakat.",contoh:"Kasus korupsi memicu perdebatan krisis moral."},
+{kata:"Manipulasi Data",definisi:"Tindakan mengubah atau memalsukan data.",contoh:"Auditor menemukan manipulasi data laporan keuangan."},
+{kata:"Konjungsi",definisi:"Kata penghubung antar kalimat, seperti tetapi, namun.",contoh:"Dia rajin belajar, namun hasilnya belum memuaskan."},
+{kata:"B2",definisi:"Singkatan untuk Babi, dalam konteks makanan haram.",contoh:"Restoran halal tidak menyediakan menu B2."},
+{kata:"Wanstubi Milioner",definisi:"Permainan kuis mirip Who Wants to Be a Millionaire.",contoh:"Kami main Wanstubi Milioner di lab komputer."},
+{kata:"Yayasan",definisi:"Lembaga sosial non-profit untuk pendidikan, agama, dll.",contoh:"Biaya ulangan dibayar dari uang yayasan."},
+{kata:"Gaptek – Gagap Teknologi",definisi:"Orang yang tidak bisa menggunakan teknologi modern.",contoh:"Ayahku gaptek, jadi aku daftarkan BPJS online."},
+{kata:"Gufron",definisi:"Nama orang buat nyebut gaya bicara Nah yang ketus.",contoh:"Dia presentasi suka Eh jadi kayak Gufron."},
+{kata:"Lugri / Luar Negeri",definisi:"Singkatan gaul dari luar negeri.",contoh:"Banyak turis Lugri datang ke Bali."},
+{kata:"Idul Adha – 5 Sapi 2 Kambing",definisi:"Hari raya kurban, angka nunjukin jumlah hewan.",contoh:"Panitia mendata 5 sapi 2 kambing untuk Idul Adha."},
+{kata:"Mbek dan Moo",definisi:"Tiruan suara kambing dan sapi buat nyebut hewan kurban.",contoh:"Anak-anak meniru suara mbek dan moo."},
+{kata:"Ngeyel",definisi:"Keras kepala, tetap bersikeras walau salah.",contoh:"Sudah dibilang jalan buntu, dia masih ngeyel."},
+{kata:"Kata Kerja Transitif",definisi:"Kata kerja yang butuh objek, misalnya makan apa.",contoh:"Kalimat Dia makan kurang jelas, harusnya makan nasi."},
+{kata:"Tender Proyek Infrastruktur",definisi:"Lelang resmi pemerintah untuk pilih kontraktor.",contoh:"Perusahaan ikut tender proyek tol baru."},
+{kata:"Swasta",definisi:"Sektor non-pemerintah, dikelola perusahaan atau perorangan.",contoh:"Ia lebih suka kerja di perusahaan swasta."},
+{kata:"Setengah Pemerintah Setengah Swasta",definisi:"Badan usaha modal campuran negara dan swasta.",contoh:"Bank itu modelnya setengah pemerintah setengah swasta."},
+{kata:"Kuis Asah Otak",definisi:"Permainan tanya jawab untuk melatih logika.",contoh:"Kami main kuis Asah Otak di kelas."},
+{kata:"Praktik",definisi:"Penerapan teori langsung ke kegiatan nyata.",contoh:"Belajar menjahit lebih cepat kalau langsung praktik."},
+{kata:"Ulangan",definisi:"Tes singkat di sekolah untuk mengukur pemahaman.",contoh:"Besok ada ulangan matematika bab aljabar."},
+{kata:"Berbesar Hati",definisi:"Ikhlas menerima keadaan yang tidak sesuai harapan.",contoh:"Walau dapat divisi berat, ia berbesar hati."},
+{kata:"Izi",definisi:"Bahasa gaul dari easy, artinya mudah.",contoh:"Soal ujian tadi izi banget."},
+{kata:"WTH – What The Hell",definisi:"Seruan kaget atau tidak percaya dalam bahasa Inggris.",contoh:"WTH, harganya naik dua kali lipat."},
+{kata:"Kaca",definisi:"Material transparan, keras, rapuh dari peleburan pasir silika.",contoh:"Sisa lem di kaca bisa dibersihkan pakai Cajuput Oil."},
+{kata:"Lem Silikon",definisi:"Perekat berbasis silikon yang elastis, tahan air dan panas.",contoh:"Tukang kaca pakai Lem Silikon untuk seal jendela."},
+{kata:"Akuntansi",definisi:"Proses pencatatan, pengelompokan, dan pelaporan transaksi keuangan.",contoh:"MBG butuh laporan akuntansi untuk audit."},
+{kata:"Walakin",definisi:"Kata penghubung bahasa Arab artinya tetapi atau namun.",contoh:"Dia rajin belajar, walakin nilainya belum naik."},
+{kata:"Knife / Pisau",definisi:"Alat tajam dengan mata bilah untuk memotong.",contoh:"Cutter itu jenis knife kecil untuk motong kertas."},
+{kata:"Funny / Lucu",definisi:"Sifat yang bikin orang tertawa atau merasa terhibur.",contoh:"Gaya ngomong Gufron itu funny banget."},
+{kata:"Twisko",definisi:"Merek snack jagung bakar khas Indonesia, teksturnya renyah, rasanya gurih manis.",contoh:"Ngemil Twisko rasa jagung bakar waktu nonton."},
+{kata:"Konklusi / Kesimpulan",definisi:"Kalimat penutup yang merangkum inti pembahasan atau data.",contoh:"Konklusi penelitian menunjukkan polusi naik 20%."}
+];
+
+function render(filter=""){
+  const list=document.getElementById("list");
+  list.innerHTML="";
+  data.filter(i=>i.kata.toLowerCase().includes(filter.toLowerCase()))
+ .forEach(i=>{
+    list.innerHTML+=`<div class="item"><h3>${i.kata}</h3>
+    <p><span class="label">Definisi:</span> ${i.definisi}</p>
+    <p><span class="label">Contoh:</span> ${i.contoh}</p></div>`;
+  });
+}
+document.getElementById("search").addEventListener("input",e=>render(e.target.value));
+render();
+
+document.getElementById("darkToggle").addEventListener("change",e=>{
+  document.body.classList.toggle("dark",e.target.checked);
+});
+
+document.getElementById("fontSelect").addEventListener("change",e=>{
+  document.body.style.setProperty('--font', e.target.value, 'important');
+});
+function setSize(s){document.body.className=s}
+
+function updateClock(){
+  const now=new Date();
+  const wib=new Date(now.toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));
+  const wita=new Date(now.toLocaleString("en-US",{timeZone:"Asia/Makassar"}));
+  const wit=new Date(now.toLocaleString("en-US",{timeZone:"Asia/Jayapura"}));
+  document.getElementById("clock").innerText=
+  `WIB ${wib.toLocaleTimeString()} | WITA ${wita.toLocaleTimeString()} | WIT ${wit.toLocaleTimeString()}`;
+}
+setInterval(updateClock,1000);updateClock();
+</script>
+
+<script>
+window.gtranslateSettings = {
+  default_language: "id",
+  languages: ["id","en","ar","zh-CN","ja","ko","es","fr","de","ru"],
+  wrapper_selector: ".gtranslate_wrapper",
+  flag_style: "2x"
+}
+</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+
+<script type='text/javascript' src='https://platform-api.sharethis.com/js/sharethis.js#property=6a1d807ec3bf15af81600b26&product=inline-share-buttons' async='async'></script>
+</body>
+</html>
